@@ -18,10 +18,6 @@ export const metadata: Metadata = {
   title: "NutriZen | Fresh Nutrition, Conveniently Delivered",
   description:
     "WhatsApp-based healthy food box service. Order fresh fruit, vegetables, nuts, and selected protein foods before 5:00 PM for next-morning delivery.",
-  icons: {
-    icon: "/logoneww.png",
-    apple: "/logoneww.png",
-  },
 };
 
 export default function RootLayout({
