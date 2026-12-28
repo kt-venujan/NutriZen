@@ -78,18 +78,18 @@ export function OrderModalProvider({
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="order-modal-title"
           onClick={closeOrderModal}
         >
           <div
-            className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="relative flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between bg-[#0d2614] px-6 py-4 text-white">
+            <div className="flex shrink-0 items-center justify-between bg-[#0b2419] px-5 py-4 text-white sm:px-6">
               <div>
                 <h2
                   id="order-modal-title"
@@ -114,7 +114,7 @@ export function OrderModalProvider({
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-4 p-6">
+            <form onSubmit={handleSubmit} className="space-y-4 overflow-y-auto p-5 sm:p-6">
               {/* Number of Boxes */}
               <div>
                 <label className="block text-sm font-semibold text-slate-800">

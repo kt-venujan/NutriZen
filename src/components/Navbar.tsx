@@ -18,7 +18,8 @@ export default function Navbar() {
   const { openOrderModal } = useOrderModal();
 
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <>
+      <header className="sticky top-0 z-50 w-full">
       {/* Top announcement bar */}
       <div className="bg-[#5a8f29] px-4 py-1.5 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-1 text-[11px] font-medium tracking-wide sm:justify-between sm:text-xs">
@@ -100,10 +101,11 @@ export default function Navbar() {
         </div>
 
       </div>
+    </header>
 
-      {/* Modern Slide-In Mobile Side Drawer (from right) */}
+      {/* Modern Slide-In Mobile Side Drawer (outside header stacking context) */}
       <div
-        className={`fixed inset-0 z-50 md:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[90] md:hidden transition-opacity duration-300 ${
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
         aria-hidden={!open}
@@ -186,6 +188,6 @@ export default function Navbar() {
           </div>
         </aside>
       </div>
-    </header>
+    </>
   );
 }

@@ -10,10 +10,12 @@ import FoodSafetySection from "@/components/FoodSafetySection";
 import OrderCtaSection from "@/components/OrderCtaSection";
 import Footer from "@/components/Footer";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
+import LoadingScreen from "@/components/LoadingScreen";
 
 export default function Home() {
   return (
     <OrderModalProvider>
+      <LoadingScreen />
       <div className="flex min-h-screen flex-col bg-white text-slate-800">
         <Navbar />
         <main className="flex-1">
