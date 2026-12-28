@@ -6,11 +6,11 @@ import { useOrderModal } from "./OrderModal";
 export default function HeroSection() {
   const { openOrderModal } = useOrderModal();
   return (
-    <section className="relative overflow-hidden bg-[#0b2419] px-4 pb-16 pt-12 text-white sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:py-20">
+    <section className="relative overflow-hidden bg-[#0b2419] px-4 pb-14 pt-2 text-white sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:py-20">
       {/* Subtle ambient radial glow */}
       <div className="pointer-events-none absolute -right-24 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[#5a8f29]/15 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-8">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-4 lg:grid-cols-12 lg:gap-8">
         {/* Left Column: Headline, Subcopy, CTA, Trust Badges */}
         <div className="order-2 lg:order-1 lg:col-span-6">
           <h1 className="font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
@@ -88,7 +88,7 @@ export default function HeroSection() {
         </div>
 
         {/* Right Column: Fresh Produce Basket Visual (Background blended + 3D depth) */}
-        <div className="order-1 relative flex items-center justify-center lg:order-2 lg:col-span-6 [perspective:1200px]">
+        <div className="order-1 -mt-6 relative flex items-center justify-center lg:order-2 lg:mt-0 lg:col-span-6 [perspective:1200px]">
           {/* Grounded 3D ambient shadow beneath the basket */}
           <div className="pointer-events-none absolute bottom-4 left-1/2 h-14 w-3/4 -translate-x-1/2 rounded-full bg-black/50 blur-2xl" />
 
