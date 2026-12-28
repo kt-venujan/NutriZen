@@ -59,26 +59,18 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main dark forest green nav */}
-      <div className="border-b border-white/10 bg-[#0b2419]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-          <a href="#" className="flex items-center gap-2.5">
+      {/* Main light navbar */}
+      <div className="border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
+          <a href="#" onClick={() => setActiveId("home")} className="flex items-center">
             <Image
-              src="/nutrizen-icon.svg"
+              src="/logoneww.png"
               alt="NutriZen logo"
-              width={42}
-              height={42}
+              width={260}
+              height={130}
               priority
-              className="h-10 w-10 shrink-0 object-contain"
+              className="h-16 w-auto shrink-0 object-contain"
             />
-            <div className="flex flex-col">
-              <span className="font-heading text-xl font-bold tracking-tight text-white leading-none">
-                NutriZen
-              </span>
-              <span className="text-[11px] font-medium text-[#9be043] tracking-wide">
-                Nourish. Balance. Thrive.
-              </span>
-            </div>
           </a>
 
           {/* Desktop Navigation */}
@@ -90,10 +82,10 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setActiveId(item.id)}
-                  className={`relative pb-1 text-sm font-medium transition-colors ${
+                  className={`relative pb-1 text-sm font-semibold transition-colors ${
                     isActive
-                      ? "text-[#9be043]"
-                      : "text-white/90 hover:text-[#9be043]"
+                      ? "text-[#1e5128]"
+                      : "text-slate-600 hover:text-[#1e5128]"
                   }`}
                 >
                   {item.label}
@@ -101,7 +93,7 @@ export default function Navbar() {
                     <motion.span
                       layoutId="navbar-active-underline"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-[#9be043]"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-[#5a8f29]"
                     />
                   )}
                 </a>
@@ -127,14 +119,14 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-white hover:bg-white/10 md:hidden"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-[#0b2419] hover:bg-emerald-50 md:hidden"
           >
             {open ? (
-              <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
-              <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
@@ -166,17 +158,14 @@ export default function Navbar() {
           <div>
             {/* Drawer Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center">
                 <Image
-                  src="/nutrizen-icon.svg"
+                  src="/logoneww.png"
                   alt="NutriZen logo"
-                  width={34}
-                  height={34}
-                  className="h-8 w-8 object-contain"
+                  width={200}
+                  height={100}
+                  className="h-12 w-auto object-contain"
                 />
-                <span className="font-heading text-lg font-bold text-white">
-                  NutriZen
-                </span>
               </div>
               <button
                 type="button"

@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   description:
     "WhatsApp-based healthy food box service. Order fresh fruit, vegetables, nuts, and selected protein foods before 5:00 PM for next-morning delivery.",
   icons: {
-    icon: "/nutrizen-icon.svg",
-    apple: "/nutrizen-icon.svg",
+    icon: "/logoneww.png",
+    apple: "/logoneww.png",
   },
 };
 

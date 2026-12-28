@@ -32,27 +32,19 @@ export default function LoadingScreen() {
           aria-label="Loading NutriZen"
         >
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
+            initial={{ scale: 0.85, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring", stiffness: 220, damping: 20 }}
-            className="relative flex h-28 w-28 items-center justify-center"
+            className="relative flex flex-col items-center justify-center"
           >
-            <motion.span
-              aria-hidden="true"
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
-              className="absolute inset-0 rounded-full border-2 border-dashed border-[#9be043]/80"
+            <Image
+              src="/logoneww.png"
+              alt="NutriZen logo"
+              width={320}
+              height={160}
+              priority
+              className="h-28 w-auto object-contain sm:h-32"
             />
-            <div className="flex h-22 w-22 items-center justify-center rounded-full bg-white/5 p-3">
-              <Image
-                src="/nutrizen-icon.svg"
-                alt="NutriZen logo"
-                width={72}
-                height={72}
-                priority
-                className="h-16 w-16 object-contain"
-              />
-            </div>
           </motion.div>
 
           <motion.h1

@@ -18,22 +18,14 @@ export default function Footer() {
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           {/* Brand */}
           <div className="flex flex-col gap-2">
-            <a href="#" className="flex items-center gap-2.5">
+            <a href="#" className="flex items-center">
               <Image
-                src="/nutrizen-icon.svg"
+                src="/logoneww.png"
                 alt="NutriZen logo"
-                width={42}
-                height={42}
-                className="h-10 w-10 object-contain"
+                width={240}
+                height={120}
+                className="h-14 w-auto object-contain sm:h-16"
               />
-              <div className="flex flex-col">
-                <span className="font-heading text-2xl font-extrabold tracking-tight text-[#0b2419] leading-none">
-                  NutriZen
-                </span>
-                <span className="mt-0.5 text-[10px] font-medium tracking-wide text-emerald-700">
-                  Nourish. Balance. Thrive.
-                </span>
-              </div>
             </a>
             <p className="text-sm text-slate-500">
               Fresh nutrition, conveniently delivered.
