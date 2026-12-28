@@ -39,8 +39,8 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Nav Links */}
-          <nav className="grid grid-cols-2 gap-x-8 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2">
+          {/* Nav Links (hidden on mobile) */}
+          <nav className="hidden sm:flex sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2">
             {footerLinks.map((item) => (
               <a
                 key={item.href}
@@ -104,11 +104,11 @@ export default function Footer() {
             <span>© {new Date().getFullYear()} NutriZen. All rights reserved.</span>
             <a
               href="tel:+94726671712"
-              className="transition-colors hover:text-[#0b2419]"
+              className="hidden transition-colors hover:text-[#0b2419] sm:inline"
             >
               +94 72 667 1712
             </a>
-            <span>Northern Province, Sri Lanka</span>
+            <span className="hidden sm:inline">Northern Province, Sri Lanka</span>
           </div>
         </div>
       </div>

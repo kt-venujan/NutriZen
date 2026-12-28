@@ -16,9 +16,7 @@ export default function HeroSection() {
           <h1 className="font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
             Fresh Food.
             <br />
-            Healthy Life.
-            <br />
-            <span className="text-[#9be043]">Happy You.</span>
+            <span className="text-[#9be043]">Healthy Life.</span>
           </h1>
 
           <p className="mt-5 max-w-lg text-base leading-relaxed text-emerald-50/85 sm:text-lg">
@@ -104,11 +102,16 @@ export default function HeroSection() {
               />
             </div>
 
-            <div className="absolute -bottom-3 right-2 flex h-24 w-24 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#9be043]/70 bg-[#0b2419]/90 text-center shadow-xl backdrop-blur-xs [transform:translateZ(40px)] sm:bottom-4 sm:right-0 sm:h-28 sm:w-28">
-              <span className="text-[9px] font-semibold uppercase tracking-widest text-white/90 sm:text-[10px]">
+            <div className="absolute -bottom-3 right-2 flex h-24 w-24 flex-col items-center justify-center rounded-full bg-[#0b2419]/90 text-center shadow-xl backdrop-blur-xs [transform:translateZ(40px)] sm:bottom-4 sm:right-0 sm:h-28 sm:w-28">
+              {/* Running / rotating dashed outer ring */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full border-2 border-dashed border-[#9be043]/85 animate-[spin_12s_linear_infinite]"
+              />
+              <span className="relative z-10 text-[9px] font-semibold uppercase tracking-widest text-white/90 sm:text-[10px]">
                 Eat Fresh
               </span>
-              <span className="mt-0.5 font-heading text-xs font-extrabold uppercase leading-tight text-[#d9f99d] sm:text-sm">
+              <span className="relative z-10 mt-0.5 font-heading text-xs font-extrabold uppercase leading-tight text-[#d9f99d] sm:text-sm">
                 Stay
                 <br />
                 Healthy
