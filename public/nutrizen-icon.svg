@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="nzDarkGrad" x1="18" y1="26" x2="72" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E6B24" />
+      <stop offset="50%" stop-color="#0D4218" />
+      <stop offset="100%" stop-color="#0A2E12" />
+    </linearGradient>
+    <linearGradient id="nzLeafGrad" x1="60" y1="58" x2="104" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#226B22" />
+      <stop offset="55%" stop-color="#5FA11F" />
+      <stop offset="100%" stop-color="#9BE02C" />
+    </linearGradient>
+    <linearGradient id="nzArcGrad" x1="25" y1="15" x2="95" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B5E20" />
+      <stop offset="50%" stop-color="#6EB023" />
+      <stop offset="100%" stop-color="#0F3E16" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle top & bottom open arcs -->
+  <path
+    d="M32 22 C44 10, 72 9, 86 24"
+    stroke="url(#nzArcGrad)"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M93 48 C96 72, 82 96, 57 100 C44 102, 32 97, 25 89"
+    stroke="url(#nzArcGrad)"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+
+  <!-- Stylized Ribbon N -->
+  <path
+    d="M21 82 C25 76, 26 56, 24 38 C23 29, 32 23, 39 29 C52 40, 62 60, 74 75 C81 84, 88 86, 94 82 C85 92, 68 92, 57 79 C46 66, 37 49, 30 41 C31 58, 30 74, 21 82 Z"
+    fill="url(#nzDarkGrad)"
+  />
+
+  <!-- Rising Green Leaf on the right -->
+  <path
+    d="M66 68 C63 49, 76 31, 102 22 C102 44, 92 61, 74 64 C71 65, 68 66, 66 68 Z"
+    fill="url(#nzLeafGrad)"
+  />
+  <!-- Leaf vein -->
+  <path
+    d="M68 65 C75 51, 84 40, 96 31"
+    stroke="#E8F8D2"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
+</svg>

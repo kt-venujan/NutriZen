@@ -1,0 +1,105 @@
+import Image from "next/image";
+
+const reasons = [
+  {
+    title: "Freshly Sourced",
+    description: "Reliable suppliers with ingredient checks on receipt.",
+    icon: (
+      <svg className="h-7 w-7 text-[#1e5128]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 20V10m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M7 20h10" />
+      </svg>
+    ),
+  },
+  {
+    title: "Quality Assured",
+    description: "Hygienic washing, portioning & food-grade packing.",
+    icon: (
+      <svg className="h-7 w-7 text-[#1e5128]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <circle cx="12" cy="10" r="6" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9.5 10l1.8 1.8L14.5 8.5" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 15.5L8 21l4-2 4 2-1-5.5" />
+      </svg>
+    ),
+  },
+  {
+    title: "Pre-Order Fresh",
+    description: "Prepared to order to keep batches fresh & reduce waste.",
+    icon: (
+      <svg className="h-7 w-7 text-[#1e5128]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <circle cx="9" cy="9" r="3" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 19c0-2.8 2.5-5 5.5-5s5.5 2.2 5.5 5" />
+        <circle cx="16.5" cy="10" r="2.2" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M16 14.5c2.5 0 4.5 1.8 4.5 4" />
+      </svg>
+    ),
+  },
+  {
+    title: "Timely Delivery",
+    description: "5:00 PM cutoff for reliable next-morning drops.",
+    icon: (
+      <svg className="h-7 w-7 text-[#1e5128]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l8 4v6c0 4.5-3.4 7.5-8 8-4.6-.5-8-3.5-8-8V7l8-4z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l2.5 1.5" />
+      </svg>
+    ),
+  },
+];
+
+export default function WhyChooseUsSection() {
+  return (
+    <section className="bg-[#f8faf7] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
+        {/* Left: Title + 4 circular feature icons */}
+        <div className="lg:col-span-8">
+          <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide text-[#1a3322] sm:text-2xl">
+            Why Choose Us?
+          </h2>
+          <div className="mt-2.5 h-0.5 w-10 bg-[#1e5128]" />
+
+          <div className="mt-9 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-5">
+            {reasons.map((item) => (
+              <div key={item.title} className="flex flex-col items-center text-center">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-emerald-900/5">
+                  {item.icon}
+                </div>
+                <h3 className="mt-4 font-heading text-sm font-bold text-[#1a3322]">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: Circular Portrait + Overlapping Badge */}
+        <div className="relative flex justify-center lg:col-span-4 lg:justify-end">
+          <div className="relative">
+            <div className="h-56 w-56 overflow-hidden rounded-full border-4 border-white shadow-md sm:h-64 sm:w-64">
+              <Image
+                src="/why-choose-us.jpg"
+                alt="Friendly producer holding a fresh crate of fruits, vegetables, and nuts"
+                width={512}
+                height={512}
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            <div className="absolute -left-5 top-6 flex h-24 w-24 flex-col items-center justify-center rounded-full bg-[#2f5d24] text-center text-white shadow-lg sm:-left-8 sm:h-28 sm:w-28">
+              <span className="font-heading text-lg font-extrabold leading-none sm:text-xl">
+                100%
+              </span>
+              <span className="mt-1 text-[10px] font-medium leading-tight text-emerald-50 sm:text-xs">
+                Quality
+                <br />
+                Assured
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
