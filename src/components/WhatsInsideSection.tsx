@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FadeIn, StaggerGrid, StaggerItem } from "./Motion";
 
 const categories = [
   {
@@ -63,7 +64,7 @@ export default function WhatsInsideSection() {
     >
       <div className="mx-auto max-w-6xl">
         {/* Centered Header matching reference */}
-        <div className="mx-auto max-w-2xl text-center">
+        <FadeIn className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b48a2c]">
             What&apos;s Inside
           </p>
@@ -71,15 +72,13 @@ export default function WhatsInsideSection() {
             Fresh NutriZen Products
           </h2>
           <div className="mx-auto mt-4 h-0.5 w-12 rounded-full bg-[#d4a948]" />
-        </div>
+        </FadeIn>
 
         {/* 4 Photo Cards with overlapping circular dark-green icon badge */}
-        <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((cat) => (
-            <article
-              key={cat.title}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
-            >
+            <StaggerItem key={cat.title} className="flex">
+              <article className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
               {/* Top Image */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-emerald-50">
                 <Image
@@ -111,9 +110,10 @@ export default function WhatsInsideSection() {
                   Learn More
                 </a>
               </div>
-            </article>
+              </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

@@ -1,245 +1,171 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import * as THREE from "three";
-import { flyingSprites } from "./produceSvgs";
+import { motion } from "framer-motion";
 
-// Real photos live in /public/produce/<name>.png (or .jpg), shot on a flat
-// magenta (#FF00FF) background which is keyed out to transparent at load time.
-// Until a photo exists, the custom SVG illustration is used as the fallback.
-const PHOTO_NAMES: (string | null)[] = [
-  "apple",
-  "orange",
-  "banana",
-  "carrot",
-  "tomato",
-  "broccoli",
-  null,
-  null,
-  null,
-  null,
+const floatingIcons = [
+  {
+    id: "apple",
+    pos: "top-6 left-[6%] sm:left-[10%]",
+    size: "h-11 w-11 sm:h-14 sm:w-14",
+    duration: 6.5,
+    delay: 0,
+    rotate: [-6, 6, -6],
+    svg: (
+      <svg viewBox="0 0 48 48" fill="none" className="h-full w-full">
+        <path
+          d="M24 15c-4-3-12-2-14 6-2 9 4 20 10 20 2.5 0 3-1 4-1s1.5 1 4 1c6 0 12-11 10-20-2-8-10-9-14-6z"
+          stroke="#9be043"
+          strokeWidth="2.4"
+          fill="#9be043"
+          fillOpacity="0.14"
+          strokeLinejoin="round"
+        />
+        <path d="M24 15c0-4 2-7 5-9" stroke="#e2f8c5" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M26 11c4-4 10-3 12-1-2 4-8 6-12 1z" fill="#9be043" />
+      </svg>
+    ),
+  },
+  {
+    id: "watermelon",
+    pos: "bottom-6 left-[8%] sm:left-[14%]",
+    size: "h-12 w-12 sm:h-14 sm:w-14",
+    duration: 7.2,
+    delay: 0.4,
+    rotate: [8, -8, 8],
+    svg: (
+      <svg viewBox="0 0 48 48" fill="none" className="h-full w-full">
+        <path
+          d="M8 20c0 10 7.2 18 16 18s16-8 16-18H8z"
+          stroke="#9be043"
+          strokeWidth="2.6"
+          fill="#9be043"
+          fillOpacity="0.12"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12.5 20c0 7.2 5.1 13 11.5 13s11.5-5.8 11.5-13h-23z"
+          stroke="#38bdf8"
+          strokeWidth="1.8"
+          fill="#38bdf8"
+          fillOpacity="0.12"
+        />
+        <circle cx="20" cy="24" r="1.5" fill="#e2f8c5" />
+        <circle cx="24" cy="27.5" r="1.5" fill="#e2f8c5" />
+        <circle cx="28" cy="24" r="1.5" fill="#e2f8c5" />
+      </svg>
+    ),
+  },
+  {
+    id: "leaf-top",
+    pos: "top-8 right-[8%] sm:right-[12%]",
+    size: "h-11 w-11 sm:h-13 sm:w-13",
+    duration: 5.8,
+    delay: 0.2,
+    rotate: [-10, 8, -10],
+    svg: (
+      <svg viewBox="0 0 48 48" fill="none" className="h-full w-full">
+        <path
+          d="M10 38C10 20 22 9 39 8c1 17-10 30-29 30z"
+          stroke="#9be043"
+          strokeWidth="2.4"
+          fill="#9be043"
+          fillOpacity="0.16"
+          strokeLinejoin="round"
+        />
+        <path d="M11 37C19 27 27 19 37 11" stroke="#e2f8c5" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    id: "avocado",
+    pos: "bottom-7 right-[7%] sm:right-[13%]",
+    size: "h-12 w-12 sm:h-14 sm:w-14",
+    duration: 6.8,
+    delay: 0.6,
+    rotate: [6, -6, 6],
+    svg: (
+      <svg viewBox="0 0 48 48" fill="none" className="h-full w-full">
+        <path
+          d="M24 7c-6 0-12 11-12 20 0 7.2 5.4 13 12 13s12-5.8 12-13C36 18 30 7 24 7z"
+          stroke="#9be043"
+          strokeWidth="2.4"
+          fill="#9be043"
+          fillOpacity="0.14"
+        />
+        <circle cx="24" cy="28" r="5" stroke="#e2f8c5" strokeWidth="2.2" fill="#6ea12b" fillOpacity="0.4" />
+      </svg>
+    ),
+  },
+  {
+    id: "carrot",
+    pos: "hidden md:block top-1/2 left-[4%] -translate-y-1/2",
+    size: "h-12 w-12",
+    duration: 7.5,
+    delay: 0.3,
+    rotate: [-8, 8, -8],
+    svg: (
+      <svg viewBox="0 0 48 48" fill="none" className="h-full w-full">
+        <path
+          d="M32 16c-9 1-17 12-19 24 12-2 23-10 24-19-1-3-3-5-5-5z"
+          stroke="#38bdf8"
+          strokeWidth="2.4"
+          fill="#38bdf8"
+          fillOpacity="0.14"
+          strokeLinejoin="round"
+        />
+        <path d="M33 15c0-4 2-7 5-8M35 17c4-1 7-3 8-6" stroke="#9be043" strokeWidth="2.4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    id: "citrus",
+    pos: "hidden md:block top-1/2 right-[5%] -translate-y-1/2",
+    size: "h-12 w-12",
+    duration: 6.2,
+    delay: 0.5,
+    rotate: [10, -10, 10],
+    svg: (
+      <svg viewBox="0 0 48 48" fill="none" className="h-full w-full">
+        <circle
+          cx="24"
+          cy="24"
+          r="15"
+          stroke="#9be043"
+          strokeWidth="2.4"
+          fill="#9be043"
+          fillOpacity="0.12"
+        />
+        <circle cx="24" cy="24" r="10.5" stroke="#e2f8c5" strokeWidth="1.5" strokeDasharray="3 3" />
+        <path d="M24 13.5v21M13.5 24h21M16.5 16.5l15 15M31.5 16.5l-15 15" stroke="#9be043" strokeWidth="1.6" strokeOpacity="0.7" />
+      </svg>
+    ),
+  },
 ];
 
-function keyOutMagenta(img: HTMLImageElement): HTMLCanvasElement {
-  const c = document.createElement("canvas");
-  c.width = img.naturalWidth;
-  c.height = img.naturalHeight;
-  const ctx = c.getContext("2d")!;
-  ctx.drawImage(img, 0, 0);
-  const data = ctx.getImageData(0, 0, c.width, c.height);
-  const p = data.data;
-  for (let i = 0; i < p.length; i += 4) {
-    const r = p[i], g = p[i + 1], b = p[i + 2];
-    // magenta-ness: red & blue high, green low
-    const m = Math.min(r, b) - g;
-    if (m > 90) {
-      p[i + 3] = 0;
-    } else if (m > 40) {
-      p[i + 3] = Math.round(255 * (1 - (m - 40) / 50));
-      // de-spill the pink fringe
-      p[i] = Math.min(r, g + 40);
-      p[i + 2] = Math.min(b, g + 40);
-    }
-  }
-  ctx.putImageData(data, 0, 0);
-  return c;
-}
-
-function upgradeToPhoto(tex: THREE.Texture, name: string) {
-  const tryLoad = (ext: string, next?: string) => {
-    const img = new Image();
-    img.onload = () => {
-      tex.image = keyOutMagenta(img);
-      tex.needsUpdate = true;
-    };
-    img.onerror = () => {
-      if (next) tryLoad(next);
-    };
-    img.src = `/produce/${name}.${ext}`;
-  };
-  tryLoad("png", "jpg");
-}
-
-interface FlyingItem {
-  mesh: THREE.Mesh;
-  u: number; // normalised x (0..1)
-  v: number; // normalised y (0..1)
-  z: number;
-  size: number;
-  speed: number;
-  phase: number;
-  spin: THREE.Vector3;
-}
-
-function loadTexture(uri: string): THREE.Texture {
-  const tex = new THREE.Texture();
-  const img = new Image();
-  img.onload = () => {
-    tex.image = img;
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
-    tex.needsUpdate = true;
-  };
-  img.src = uri;
-  return tex;
-}
-
 export default function OrderCtaScene() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x000000, 0);
-    container.appendChild(renderer.domElement);
-    renderer.domElement.style.display = "block";
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    const CAM_Z = 12;
-    camera.position.set(0, 0, CAM_Z);
-
-    scene.add(new THREE.AmbientLight(0xffffff, 1.25));
-    const dir = new THREE.DirectionalLight(0xffffff, 2.2);
-    dir.position.set(-4, 6, 8);
-    scene.add(dir);
-
-    const disposables: { dispose: () => void }[] = [];
-    const track = <T extends { dispose: () => void }>(o: T): T => {
-      disposables.push(o);
-      return o;
-    };
-
-    /* ---------- Flying fruits, vegetables & leaves (custom SVG textures) ---------- */
-    const planeGeo = track(new THREE.PlaneGeometry(1, 1));
-    const textures = flyingSprites.map((s, idx) => {
-      const t = track(loadTexture(s));
-      const photo = PHOTO_NAMES[idx];
-      if (photo) upgradeToPhoto(t, photo);
-      return t;
-    });
-    const items: FlyingItem[] = [];
-
-    const COUNT = 16;
-    for (let i = 0; i < COUNT; i++) {
-      const tex = textures[i % textures.length];
-      const mat = track(
-        new THREE.MeshBasicMaterial({
-          map: tex,
-          transparent: true,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        })
-      );
-      const mesh = new THREE.Mesh(planeGeo, mat);
-      const isLeaf = i % textures.length === 6 || i % textures.length === 7 || i % textures.length === 8;
-      const size = isLeaf ? 0.75 + Math.random() * 0.5 : 0.85 + Math.random() * 0.6;
-      mesh.scale.set(size, size, 1);
-      scene.add(mesh);
-      items.push({
-        mesh,
-        u: Math.random(),
-        v: Math.random(),
-        z: -3 + Math.random() * 4.5,
-        size,
-        speed: 0.5 + Math.random() * 0.8,
-        phase: Math.random() * Math.PI * 2,
-        spin: new THREE.Vector3(
-          (Math.random() - 0.5) * 0.9,
-          (Math.random() - 0.5) * 1.4,
-          (Math.random() - 0.5) * 0.8
-        ),
-      });
-    }
-
-    /* ---------- Layout & resize ---------- */
-    let viewW = 10;
-    let viewH = 6;
-
-    const layout = () => {
-      const w = container.clientWidth || 1;
-      const h = container.clientHeight || 1;
-      renderer.setSize(w, h, false);
-      renderer.domElement.style.width = "100%";
-      renderer.domElement.style.height = "100%";
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-
-      viewH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * CAM_Z;
-      viewW = viewH * camera.aspect;
-
-      const small = viewW < 8;
-      items.forEach((it, i) => {
-        it.mesh.visible = small ? i < 9 : true;
-        const s = it.size * (small ? 0.75 : 1);
-        it.mesh.scale.set(s, s, 1);
-      });
-    };
-
-    layout();
-    const ro = new ResizeObserver(layout);
-    ro.observe(container);
-
-    /* ---------- Animation ---------- */
-    const clock = new THREE.Clock();
-    let raf = 0;
-    const tick = () => {
-      const t = clock.getElapsedTime();
-      items.forEach((it) => {
-        const baseX = (it.u - 0.5) * viewW * 1.05;
-        const baseY = (it.v - 0.5) * viewH * 1.05;
-        it.mesh.position.x = baseX + Math.sin(t * it.speed * 0.6 + it.phase) * 0.35;
-        it.mesh.position.y = baseY + Math.sin(t * it.speed + it.phase) * 0.45;
-        it.mesh.position.z = it.z;
-        it.mesh.rotation.x = Math.sin(t * 0.5 + it.phase) * 0.6 + t * it.spin.x * 0.25;
-        it.mesh.rotation.y = t * it.spin.y * 0.5;
-        it.mesh.rotation.z = Math.sin(t * 0.4 + it.phase) * 0.5 + t * it.spin.z * 0.15;
-      });
-      renderer.render(scene, camera);
-      raf = requestAnimationFrame(tick);
-    };
-
-    if (reduceMotion) {
-      // Single static frame
-      items.forEach((it) => {
-        it.mesh.position.set(
-          (it.u - 0.5) * viewW * 1.05,
-          (it.v - 0.5) * viewH * 1.05,
-          it.z
-        );
-        it.mesh.rotation.set(0.2, 0.3, 0.2);
-      });
-      setTimeout(() => renderer.render(scene, camera), 300);
-    } else {
-      tick();
-    }
-
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      disposables.forEach((d) => d.dispose());
-      renderer.dispose();
-      if (renderer.domElement.parentElement === container) {
-        container.removeChild(renderer.domElement);
-      }
-    };
-  }, []);
-
   return (
     <div
-      ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0"
-    />
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      {floatingIcons.map((item) => (
+        <motion.div
+          key={item.id}
+          animate={{
+            y: [-10, 10, -10],
+            rotate: item.rotate,
+          }}
+          transition={{
+            duration: item.duration,
+            delay: item.delay,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className={`absolute ${item.pos} ${item.size} opacity-80`}
+        >
+          {item.svg}
+        </motion.div>
+      ))}
+    </div>
   );
 }

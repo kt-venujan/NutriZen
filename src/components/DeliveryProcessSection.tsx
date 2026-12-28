@@ -38,6 +38,7 @@ const processSteps = [
 ];
 
 import MapEmbed from "./MapEmbed";
+import { FadeIn } from "./Motion";
 
 export default function DeliveryProcessSection() {
   return (
@@ -47,7 +48,7 @@ export default function DeliveryProcessSection() {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
         {/* Left: Copy + CTA */}
-        <div className="lg:col-span-4">
+        <FadeIn className="lg:col-span-4">
           <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide text-[#1a3322] sm:text-2xl">
             Delivering Across Northern Province
           </h2>
@@ -57,17 +58,17 @@ export default function DeliveryProcessSection() {
             morning routes across the Northern Province—serving individual homes
             as well as grouped drops at gyms and workplaces.
           </p>
-        </div>
+        </FadeIn>
 
         {/* Center: Embedded Google Map of Northern Province */}
-        <div className="w-full min-w-0 lg:col-span-5">
+        <FadeIn delay={0.12} className="w-full min-w-0 lg:col-span-5">
           <div className="w-full overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
             <MapEmbed
               title="NutriZen Delivery Area - Northern Province, Sri Lanka"
               src="https://maps.google.com/maps?q=Northern+Province,+Sri+Lanka&z=8&output=embed"
             />
           </div>
-        </div>
+        </FadeIn>
 
         {/* Right: Vertical Timeline (hidden on mobile) */}
         <div className="hidden lg:col-span-3 lg:block">

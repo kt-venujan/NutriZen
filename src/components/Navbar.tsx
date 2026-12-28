@@ -1,21 +1,51 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { WhatsAppIcon } from "./Icons";
 import { useOrderModal } from "./OrderModal";
 
 const navLinks = [
-  { label: "Home", href: "#" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Categories", href: "#categories" },
-  { label: "Group Drops", href: "#channels" },
-  { label: "Food Safety", href: "#safety" },
+  { label: "Home", href: "#", id: "home" },
+  { label: "How It Works", href: "#how-it-works", id: "how-it-works" },
+  { label: "Categories", href: "#categories", id: "categories" },
+  { label: "Group Drops", href: "#channels", id: "channels" },
+  { label: "Food Safety", href: "#safety", id: "safety" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeId, setActiveId] = useState("home");
   const { openOrderModal } = useOrderModal();
+
+  useEffect(() => {
+    const sectionIds = ["how-it-works", "categories", "channels", "safety"];
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      if (scrollY < 260) {
+        setActiveId("home");
+        return;
+      }
+
+      let current = "home";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 140;
+          if (scrollY >= top) {
+            current = id;
+          }
+        }
+      }
+      setActiveId(current);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <>
@@ -53,19 +83,30 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-7 md:flex">
-            {navLinks.map((item, idx) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`text-sm font-medium transition-colors ${
-                  idx === 0
-                    ? "border-b-2 border-[#9be043] pb-1 text-[#9be043]"
-                    : "text-white/90 hover:text-[#9be043]"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navLinks.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setActiveId(item.id)}
+                  className={`relative pb-1 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "text-[#9be043]"
+                      : "text-white/90 hover:text-[#9be043]"
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-underline"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-[#9be043]"
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Desktop CTA */}
@@ -151,21 +192,27 @@ export default function Navbar() {
 
             {/* Nav Links */}
             <nav className="flex flex-col gap-1.5 px-4 py-6">
-              {navLinks.map((item, idx) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                    idx === 0
-                      ? "bg-[#6ea12b]/20 text-[#9be043]"
-                      : "text-white/90 hover:bg-white/10 hover:text-[#9be043]"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  <span aria-hidden="true" className="text-xs opacity-60">→</span>
-                </a>
-              ))}
+              {navLinks.map((item) => {
+                const isActive = activeId === item.id;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => {
+                      setActiveId(item.id);
+                      setOpen(false);
+                    }}
+                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                      isActive
+                        ? "bg-[#6ea12b]/20 text-[#9be043]"
+                        : "text-white/90 hover:bg-white/10 hover:text-[#9be043]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span aria-hidden="true" className="text-xs opacity-60">→</span>
+                  </a>
+                );
+              })}
             </nav>
           </div>
 

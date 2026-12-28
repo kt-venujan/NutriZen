@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FadeIn, StaggerGrid, StaggerItem } from "./Motion";
 import {
   ClockCutoffIcon,
   FoodSafetyIcon,
@@ -44,7 +45,7 @@ export default function HowItWorksSection() {
       className="border-t border-slate-100 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="max-w-2xl">
+        <FadeIn className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-sky-700">
             Simple Process
           </p>
@@ -55,38 +56,40 @@ export default function HowItWorksSection() {
             A straightforward daily workflow from your WhatsApp message to
             morning delivery.
           </p>
-        </div>
+        </FadeIn>
 
         <div className="mt-12 grid items-center gap-12 lg:grid-cols-12">
           {/* Left: Vertical Step-by-Step Timeline */}
-          <div className="lg:col-span-6">
+          <StaggerGrid className="lg:col-span-6">
             <ol className="relative space-y-8 border-l-2 border-dashed border-emerald-200 pl-8">
               {workflowSteps.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <li key={item.step} className="relative">
-                    <span className="absolute -left-[51px] top-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-emerald-50 text-emerald-800 shadow-sm ring-1 ring-emerald-200">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <div className="flex items-center gap-2.5">
-                      <span className="rounded-full bg-sky-50 px-2.5 py-0.5 font-heading text-xs font-bold text-sky-700">
-                        Step {item.step}
+                  <StaggerItem key={item.step}>
+                    <li className="relative">
+                      <span className="absolute -left-[51px] top-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-emerald-50 text-emerald-800 shadow-sm ring-1 ring-emerald-200">
+                        <Icon className="h-5 w-5" />
                       </span>
-                      <h3 className="font-heading text-lg font-bold text-slate-900">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                      {item.description}
-                    </p>
-                  </li>
+                      <div className="flex items-center gap-2.5">
+                        <span className="rounded-full bg-sky-50 px-2.5 py-0.5 font-heading text-xs font-bold text-sky-700">
+                          Step {item.step}
+                        </span>
+                        <h3 className="font-heading text-lg font-bold text-slate-900">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        {item.description}
+                      </p>
+                    </li>
+                  </StaggerItem>
                 );
               })}
             </ol>
-          </div>
+          </StaggerGrid>
 
           {/* Right: Visual Workflow Image */}
-          <div className="flex justify-center lg:col-span-6">
+          <FadeIn delay={0.15} className="flex justify-center lg:col-span-6">
             <Image
               src="/how-it-works-delivery.jpg"
               alt="NutriZen delivery person handing a clear food-grade container packed with fresh fruits, vegetables, nuts, and protein to a smiling Sri Lankan customer"
@@ -95,7 +98,7 @@ export default function HowItWorksSection() {
               priority
               className="h-auto w-full max-w-lg rounded-2xl object-cover shadow-sm"
             />
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

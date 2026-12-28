@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { FadeIn, StaggerGrid, StaggerItem } from "./Motion";
+import OrderCtaScene from "./OrderCtaScene";
 
 const reasons = [
   {
@@ -48,18 +50,23 @@ const reasons = [
 
 export default function WhyChooseUsSection() {
   return (
-    <section className="bg-[#0b2419] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
+    <section className="relative overflow-hidden bg-[#0b2419] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8">
+      {/* Floating custom vector SVG produce icons */}
+      <OrderCtaScene />
+
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
         {/* Left: Title + 4 circular feature icons */}
         <div className="lg:col-span-8">
-          <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide text-white sm:text-2xl">
-            Why Choose Us?
-          </h2>
-          <div className="mt-2.5 h-0.5 w-10 bg-[#9be043]" />
+          <FadeIn>
+            <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide text-white sm:text-2xl">
+              Why Choose Us?
+            </h2>
+            <div className="mt-2.5 h-0.5 w-10 bg-[#9be043]" />
+          </FadeIn>
 
-          <div className="mt-9 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-5">
+          <StaggerGrid className="mt-9 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-5">
             {reasons.map((item) => (
-              <div key={item.title} className="flex flex-col items-center text-center">
+              <StaggerItem key={item.title} className="flex flex-col items-center text-center">
                 <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/10 shadow-sm ring-1 ring-[#9be043]/35">
                   {item.icon}
                 </div>
@@ -69,13 +76,13 @@ export default function WhyChooseUsSection() {
                 <p className="mt-1.5 text-xs leading-relaxed text-emerald-100/75">
                   {item.description}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
 
         {/* Right: Circular Portrait + Overlapping Badge */}
-        <div className="relative flex justify-center lg:col-span-4 lg:justify-end">
+        <FadeIn delay={0.15} className="relative flex justify-center lg:col-span-4 lg:justify-end">
           <div className="relative">
             <div className="h-56 w-56 overflow-hidden rounded-full border-4 border-white/20 shadow-xl sm:h-64 sm:w-64">
               <Image
@@ -98,7 +105,7 @@ export default function WhyChooseUsSection() {
               </span>
             </div>
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

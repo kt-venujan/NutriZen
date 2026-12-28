@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { useOrderModal } from "./OrderModal";
+import OrderCtaScene from "./OrderCtaScene";
 
 export default function HeroSection() {
   const { openOrderModal } = useOrderModal();
@@ -10,9 +12,17 @@ export default function HeroSection() {
       {/* Subtle ambient radial glow */}
       <div className="pointer-events-none absolute -right-24 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[#5a8f29]/15 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-4 lg:grid-cols-12 lg:gap-8">
+      {/* Floating custom vector SVG produce icons */}
+      <OrderCtaScene />
+
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-4 lg:grid-cols-12 lg:gap-8">
         {/* Left Column: Headline, Subcopy, CTA, Trust Badges */}
-        <div className="order-2 lg:order-1 lg:col-span-6">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="order-2 lg:order-1 lg:col-span-6"
+        >
           <h1 className="font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
             Fresh Food.
             <br />
@@ -26,14 +36,16 @@ export default function HeroSection() {
           </p>
 
               <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => openOrderModal()}
-                  className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#6ea12b] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-black/25 transition-all hover:bg-[#5a8f29]"
+                  className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#6ea12b] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-black/25 transition-colors hover:bg-[#5a8f29]"
                 >
                   Order on WhatsApp
                   <span aria-hidden="true" className="text-lg">→</span>
-                </button>
+                </motion.button>
             <a
               href="#channels"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-400/50 bg-sky-500/10 px-6 py-3.5 text-base font-semibold text-sky-200 transition-colors hover:bg-sky-500/20"
@@ -83,10 +95,15 @@ export default function HeroSection() {
                   </div>
                 </div>
               </div>
-        </div>
+        </motion.div>
 
         {/* Right Column: Fresh Produce Basket Visual (Background blended + 3D depth) */}
-        <div className="order-1 -mt-6 relative flex items-center justify-center lg:order-2 lg:mt-0 lg:col-span-6 [perspective:1200px]">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="order-1 -mt-6 relative flex items-center justify-center lg:order-2 lg:mt-0 lg:col-span-6 [perspective:1200px]"
+        >
           {/* Grounded 3D ambient shadow beneath the basket */}
           <div className="pointer-events-none absolute bottom-4 left-1/2 h-14 w-3/4 -translate-x-1/2 rounded-full bg-black/50 blur-2xl" />
 
@@ -118,7 +135,7 @@ export default function HeroSection() {
               </span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

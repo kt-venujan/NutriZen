@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { WhatsAppIcon } from "./Icons";
 
 interface OrderModalContextType {
@@ -76,18 +77,29 @@ export function OrderModalProvider({
     <OrderModalContext.Provider value={{ openOrderModal, closeOrderModal }}>
       {children}
 
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="order-modal-title"
-          onClick={closeOrderModal}
-        >
-          <div
-            className="relative flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            key="order-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-xs"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="order-modal-title"
+            onClick={closeOrderModal}
           >
+            <motion.div
+              key="order-modal-card"
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              className="relative flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
             {/* Header */}
             <div className="flex shrink-0 items-center justify-between bg-[#0b2419] px-5 py-4 text-white sm:px-6">
               <div>
@@ -300,9 +312,10 @@ export function OrderModalProvider({
                 Send Order on WhatsApp
               </button>
             </form>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </OrderModalContext.Provider>
   );
 }

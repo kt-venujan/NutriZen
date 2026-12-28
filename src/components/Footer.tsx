@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FadeIn } from "./Motion";
 
 const footerLinks = [
   { label: "How It Works", href: "#how-it-works" },
@@ -12,7 +13,7 @@ const footerLinks = [
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-slate-200/80 bg-white px-4 pt-14 pb-8 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
+      <FadeIn className="mx-auto max-w-6xl">
         {/* Top Row: Brand | Nav Links | Social Icons */}
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           {/* Brand */}
@@ -111,7 +112,7 @@ export default function Footer() {
             <span className="hidden sm:inline">Northern Province, Sri Lanka</span>
           </div>
         </div>
-      </div>
+      </FadeIn>
     </footer>
   );
 }

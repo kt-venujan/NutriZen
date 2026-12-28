@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FadeIn, StaggerGrid, StaggerItem } from "./Motion";
 import { useOrderModal } from "./OrderModal";
 
 const audiences = [
@@ -84,17 +85,17 @@ export default function WhoWeServeSection() {
       className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide text-[#1a3322] sm:text-2xl">
-          Who We Serve
-        </h2>
-        <div className="mt-2.5 h-0.5 w-10 bg-[#1e5128]" />
+        <FadeIn>
+          <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide text-[#1a3322] sm:text-2xl">
+            Who We Serve
+          </h2>
+          <div className="mt-2.5 h-0.5 w-10 bg-[#1e5128]" />
+        </FadeIn>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {audiences.map((item) => (
-            <article
-              key={item.title}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-            >
+            <StaggerItem key={item.title} className="flex">
+              <article className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
               {/* Top Photo */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-emerald-50">
                 <Image
@@ -132,9 +133,10 @@ export default function WhoWeServeSection() {
                   </button>
                 </div>
               </div>
-            </article>
+              </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );
